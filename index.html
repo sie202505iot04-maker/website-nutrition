@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0F1512" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>Nowa — Where health meets taste</title>
+    <script>
+      try { if (!sessionStorage.getItem('nowa-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.webdriver) document.documentElement.classList.add('is-loading') } catch (e) {}
+    </script>
+    <style>
+      #intro{display:none}
+      html.is-loading #intro{display:flex;position:fixed;inset:0;z-index:95;flex-direction:column;justify-content:space-between;padding:clamp(1rem,4vw,3.5rem);background:#0F1512;color:#F3EEE6;font-family:'Manrope Variable',system-ui,sans-serif}
+      #intro .i-top{display:flex;justify-content:space-between;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.5}
+      #intro .i-line{font-family:'Fraunces Variable',Georgia,serif;font-style:italic;font-weight:320;font-size:clamp(2.4rem,8vw,7rem);line-height:1;margin:0;animation:i-rise 1s cubic-bezier(.22,1,.36,1) both}
+      #intro .i-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem}
+      #intro .i-bar{height:1px;width:50%;background:rgba(243,238,230,.15);overflow:hidden}
+      #intro .i-bar span{display:block;height:1px;background:#E3B66A;transform-origin:left;animation:i-fill 1.1s cubic-bezier(.65,0,.35,1) both}
+      #intro .i-num{min-width:3.2ch;text-align:right;font-family:'Fraunces Variable',Georgia,serif;font-weight:300;font-size:clamp(3rem,8vw,6rem);font-variant-numeric:tabular-nums;line-height:1}
+      @keyframes i-rise{from{transform:translateY(40%);opacity:0}}
+      @keyframes i-fill{from{transform:scaleX(0)}}
+    </style>
+  </head>
+  <body class="bg-paper text-ink">
+    <div id="intro" aria-hidden="true">
+      <div class="i-top"><span>Nowa</span><span>Where health meets taste</span></div>
+      <p class="i-line">Every ingredient, declared.</p>
+      <div class="i-bot"><div class="i-bar"><span></span></div><span class="i-num">100</span></div>
+    </div>
+    <noscript>Nowa — clean, transparent protein foods. Please enable JavaScript for the full experience.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
