@@ -1,14 +1,21 @@
 // Renders every route in headless Chromium and saves static HTML (titles, meta, JSON-LD, content) for SEO.
 import { preview } from 'vite'
 import { createRequire } from 'node:module'
-const { chromium } = createRequire(import.meta.url)('playwright')
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { getRoutes } from './routes.mjs'
 
+// Hosts without Playwright/Chromium (e.g. Vercel's build image) still ship the SPA; only the static HTML snapshots are skipped.
+let browser
+try {
+  const { chromium } = createRequire(import.meta.url)('playwright')
+  browser = await chromium.launch()
+} catch (e) {
+  console.warn(`prerender: skipped (${e.code || e.message.split('\n')[0]}). Site still works as an SPA.`)
+  process.exit(0)
+}
 const server = await preview({ preview: { port: 4179, strictPort: true }, logLevel: 'silent' })
 const base = 'http://localhost:4179'
-const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
 const shell = readFileSync('dist/index.html', 'utf8')
 let n = 0
