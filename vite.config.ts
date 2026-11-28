@@ -18,6 +18,12 @@ function preloadFonts(): Plugin {
   }
 }
 
+// On Vercel, without an explicit VITE_SITE_URL, point canonical/OG URLs at the project's own production domain
+// so link previews (WhatsApp, social) resolve. Set VITE_SITE_URL once the real domain is connected.
+if (!process.env.VITE_SITE_URL && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  process.env.VITE_SITE_URL = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+}
+
 export default defineConfig({
   base: process.env.VITE_PREVIEW ? './' : '/',
   plugins: [react(), preloadFonts()],

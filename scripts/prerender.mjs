@@ -5,11 +5,23 @@ import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { getRoutes } from './routes.mjs'
 
-// Hosts without Playwright/Chromium (e.g. Vercel's build image) still ship the SPA; only the static HTML snapshots are skipped.
+// 1) a full Playwright install (local dev / CI), 2) playwright-core + @sparticuz/chromium (Linux build hosts such as Vercel),
+// 3) neither: skip. The site still works as an SPA; only the static HTML snapshots are missing.
+const require = createRequire(import.meta.url)
+async function launch() {
+  try {
+    return await require('playwright').chromium.launch()
+  } catch (e) {
+    if (process.platform !== 'linux') throw e
+    const spx = require('@sparticuz/chromium')
+    const sparticuz = spx.default ?? spx
+    const { chromium } = require('playwright-core')
+    return chromium.launch({ executablePath: await sparticuz.executablePath(), args: sparticuz.args, headless: true })
+  }
+}
 let browser
 try {
-  const { chromium } = createRequire(import.meta.url)('playwright')
-  browser = await chromium.launch()
+  browser = await launch()
 } catch (e) {
   console.warn(`prerender: skipped (${e.code || e.message.split('\n')[0]}). Site still works as an SPA.`)
   process.exit(0)

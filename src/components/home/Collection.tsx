@@ -55,13 +55,13 @@ export function Collection() {
               <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden lg:aspect-auto" style={{ background: `radial-gradient(70% 60% at 50% 55%, ${p.visual.tone}55, transparent 70%)` }}>
                 <ProductVisual product={p} className="cl-visual h-[80%] w-[70%] transition-transform duration-[1.2s] ease-silk group-hover:scale-[1.06]" />
                 <span className="absolute left-5 top-5 font-mono text-xs text-ink/40">0{i + 1} / 0{featured.length}</span>
-                <span className="absolute bottom-4 left-5 text-[0.6rem] uppercase tracking-[0.18em] text-ink/40">Illustrative render</span>
+                <span className="absolute bottom-4 left-5 text-[0.6rem] uppercase tracking-[0.18em] text-ink/40">{p.image ? 'Product photograph' : 'Illustrative render'}</span>
               </div>
               <div className="flex flex-col justify-between gap-10 p-7 md:p-10 lg:p-14">
                 <div>
                   <p className="eyebrow text-ink/45">{p.category}</p>
                   <h3 className="mt-4 font-display text-4xl md:text-6xl" style={{ fontWeight: 340 }}>{p.name}</h3>
-                  <p className="mt-5 max-w-sm text-lg text-ink/70">{p.sourceDescription}</p>
+                  <p className="mt-5 max-w-sm text-lg text-ink/70">{p.sourceDescription ?? p.sourceTagline}</p>
                 </div>
                 <div>
                   <div className="flex flex-wrap gap-2">

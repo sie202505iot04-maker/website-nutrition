@@ -30,7 +30,7 @@ export default function ProductPage() {
     ['Protein', protein],
     ['Flavour', p.flavour],
     ['Key claims', p.highlight.filter((h) => h !== protein).join(', ') || null],
-    ['Pack sizes', p.packSizes],
+    ['Net weight', p.packSizes],
     ['Variants', p.variants],
     ['Price', p.price],
     ['Nutrition per serving', p.nutrition],
@@ -43,9 +43,10 @@ export default function ProductPage() {
         title={p.name}
         path={`/collection/${p.slug}`}
         type="product"
+        image={p.image?.og ?? p.image?.src}
         description={`${desc} Every ingredient declared upfront.`}
         jsonLd={[
-          { '@type': 'Product', name: p.name, description: p.lede, brand: { '@type': 'Brand', name: 'Nowa' }, category: p.category, url: `${siteConfig.url}/collection/${p.slug}` },
+          { '@type': 'Product', name: p.name, description: p.lede, ...(p.image ? { image: `${siteConfig.url}${p.image.src}` } : {}), ...(p.packSizes ? { size: p.packSizes } : {}), brand: { '@type': 'Brand', name: 'Nowa' }, category: p.category, url: `${siteConfig.url}/collection/${p.slug}` },
           breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Collection', path: '/collection' }, { name: p.name, path: `/collection/${p.slug}` }]),
         ]}
       />
@@ -58,10 +59,10 @@ export default function ProductPage() {
               <div data-mask-inner="" className="absolute inset-0">
                 <div aria-hidden="true" className="absolute inset-0" style={{ background: `radial-gradient(55% 55% at 50% 58%, ${p.visual.tone}88, transparent 72%)` }} />
                 <div className="absolute inset-[9%]" data-parallax="0.25">
-                  <ProductVisual product={p} className="h-full w-full" />
+                  <ProductVisual product={p} eager className="h-full w-full" />
                 </div>
               </div>
-              <p className="absolute bottom-4 left-4 text-[0.62rem] uppercase tracking-[0.18em] text-ink/45">Illustrative render · product photography to follow</p>
+              <p className="absolute bottom-4 left-4 text-[0.62rem] uppercase tracking-[0.18em] text-ink/45">{p.image ? 'Product photograph' : 'Illustrative render · product photography to follow'}</p>
             </div>
           </div>
 
@@ -117,7 +118,7 @@ export default function ProductPage() {
           <div className="lg:col-span-4">
             <p className="eyebrow text-jaggery" data-fade="">Specifications</p>
             <Split as="h2" id="spec-title" className="display-md mt-5" text="The *details.*" />
-            <p className="mt-5 max-w-xs text-sm text-ink/60" data-fade="0.1">We only list what Nowa has published. Anything marked “{PENDING}” will appear here as soon as it is confirmed.</p>
+            <p className="mt-5 max-w-xs text-sm text-ink/60" data-fade="0.1">{p.source === 'pack' ? 'Read directly from the printed pack. ' : ''}We only list what Nowa has published. Anything marked “{PENDING}” will appear here as soon as it is confirmed.</p>
           </div>
           <dl className="border-t border-ink/10 lg:col-span-8" data-stagger="">
             {specs.map(([k, v]) => (

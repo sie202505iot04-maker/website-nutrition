@@ -11,7 +11,7 @@ interface SeoProps {
   noindex?: boolean
 }
 
-export function Seo({ title, description, path, image = '/og-image.png', type = 'website', jsonLd, noindex }: SeoProps) {
+export function Seo({ title, description, path, image = '/og-image.jpg', type = 'website', jsonLd, noindex }: SeoProps) {
   const url = `${siteConfig.url}${path === '/' ? '' : path}`
   const fullTitle = path === '/' ? `Nowa — ${siteConfig.tagline}` : `${title} · Nowa`
   const img = image.startsWith('http') ? image : `${siteConfig.url}${image}`

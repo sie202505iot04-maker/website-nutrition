@@ -7,6 +7,7 @@ import { products, type Product } from '@/data/products'
 import { ProductVisual } from '@/components/product/ProductVisual'
 import { siteConfig } from '@/config/site'
 
+const countWord = (n: number) => ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][n] ?? String(n)
 const cats = ['All', ...Array.from(new Set(products.map((p) => p.category)))] as const
 
 export default function CollectionPage() {
@@ -19,7 +20,7 @@ export default function CollectionPage() {
       <Seo
         title="The Collection"
         path="/collection"
-        description="The full Nowa range: Protein Oats, Premium Muesli, Clean Peanut Butter, Protein Bars, Protein Powder, Plant Protein, Edible Plant Protein and Jaggery Powder."
+        description={`The full Nowa range: ${products.map((p) => p.name).join(', ').replace(/, ([^,]+)$/, ' and $1')}.`}
         jsonLd={[
           breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Collection', path: '/collection' }]),
           { '@type': 'ItemList', itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${siteConfig.url}/collection/${p.slug}`, name: p.name })) },
@@ -29,7 +30,7 @@ export default function CollectionPage() {
         eyebrow="The collection"
         title="Protein essentials, | *fully* declared."
         crumbs={[{ to: '/collection', label: 'Collection' }]}
-        intro="Eight products, one rule: if it goes into the pack, it goes on the label. Choose a product to see everything we have published about it."
+        intro={`${countWord(products.length)} products, one rule: if it goes into the pack, it goes on the label. Choose a product to see everything we have published about it.`}
       />
       <section className="bg-paper pb-28 md:pb-40" aria-label="Products">
         <div className="frame">
@@ -61,7 +62,7 @@ function Card({ p, i }: { p: Product; i: number }) {
           <div aria-hidden="true" className="absolute inset-0 transition-transform duration-[1.4s] ease-silk group-hover:scale-110" style={{ background: `radial-gradient(60% 60% at 50% 60%, ${p.visual.tone}66, transparent 70%)` }} />
           <ProductVisual product={p} className="absolute inset-[10%] transition-transform duration-[1.2s] ease-silk group-hover:-translate-y-2 group-hover:rotate-[-2deg]" />
           <span className="absolute left-4 top-4 eyebrow text-ink/45">{p.category}</span>
-          {!p.sourceDescription && <span className="absolute right-4 top-4 rounded-full bg-paper/80 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink/60">Details coming soon</span>}
+          {p.features.length === 0 && <span className="absolute right-4 top-4 rounded-full bg-paper/80 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink/60">Details coming soon</span>}
         </div>
         <div className="mt-6 flex items-start justify-between gap-6">
           <div>

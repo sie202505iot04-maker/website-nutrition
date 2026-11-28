@@ -5,7 +5,32 @@ import type { Product } from '@/data/products'
  * Original, illustrative packaging render drawn in SVG.
  * The source site's product photos are not reused; replace with licensed photography when available.
  */
-export function ProductVisual({ product, className = '', showCaption = false }: { product: Product; className?: string; showCaption?: boolean }) {
+export function ProductVisual({ product, className = '', showCaption = false, eager = false }: { product: Product; className?: string; showCaption?: boolean; eager?: boolean }) {
+  if (product.image) return <ProductPhoto product={product} className={className} eager={eager} />
+  return <ProductRender product={product} className={className} showCaption={showCaption} />
+}
+
+/** Brand-supplied pack photograph: cut out, never stretched (object-contain), soft studio shadow. */
+function ProductPhoto({ product, className, eager }: { product: Product; className: string; eager: boolean }) {
+  const img = product.image!
+  return (
+    <figure className={/\b(absolute|fixed)\b/.test(className) ? className : `relative ${className}`}>
+      <span aria-hidden="true" className="pointer-events-none absolute inset-x-[18%] bottom-[2%] h-[6%] rounded-[50%] bg-ink/25 blur-xl" />
+      <img
+        src={img.src}
+        width={img.width}
+        height={img.height}
+        alt={img.alt}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        {...(eager ? { fetchpriority: 'high' } : {})}
+        className="relative h-full w-full object-contain [filter:drop-shadow(0_18px_28px_rgba(15,21,18,.18))_drop-shadow(0_3px_6px_rgba(15,21,18,.12))]"
+      />
+    </figure>
+  )
+}
+
+function ProductRender({ product, className, showCaption }: { product: Product; className: string; showCaption: boolean }) {
   const uid = useId().replace(/:/g, '')
   const { pack, tone, accent, label } = product.visual
   const g = (n: string) => `${n}-${uid}`

@@ -22,7 +22,7 @@ npm run preview      # serve dist/ on http://localhost:4173
 npm run test:e2e     # with preview running: 128 checks (routes × 3 widths, links, forms, menu, keyboard, SEO files)
 ```
 
-Requirements: Node 18+. `npm run build` prerenders with Playwright's Chromium (`npx playwright install chromium` once if it is not already installed). Use `npm run build:fast` to skip prerendering.
+Requirements: Node 18+. `npm run build` prerenders every route with Chromium: a local Playwright install if present, otherwise `@sparticuz/chromium` (Linux build hosts such as Vercel). If neither can start, prerendering is skipped and the site still works as an SPA. Use `npm run build:fast` to skip prerendering.
 
 ## Environment variables (`.env`, see `.env.example`)
 

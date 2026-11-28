@@ -23,7 +23,10 @@ for (const w of widths) {
     errors.length = 0
     await page.goto(BASE + path, { waitUntil: 'networkidle' })
     await page.waitForTimeout(600)
+    // force lazy images to load so broken product photos are caught too
+    await page.evaluate(() => Promise.all([...document.images].map((img) => { img.loading = 'eager'; return img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; setTimeout(r, 4000) }) })))
     const info = await page.evaluate(() => ({
+      brokenImgs: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src),
       h1: document.querySelector('h1')?.textContent?.trim() || document.querySelector('h1')?.getAttribute('aria-label'),
       title: document.title,
       desc: document.querySelector('meta[name=description]')?.getAttribute('content'),
@@ -35,7 +38,7 @@ for (const w of widths) {
       imgsNoAlt: [...document.querySelectorAll('img:not([alt])')].length,
     }))
     info.links.forEach((l) => l.startsWith('/') && linkSet.add(l.split('#')[0]))
-    const pass = !!info.h1 && !!info.desc && !!info.canonical && info.overflow <= 0 && !info.notFound && errors.length === 0 && info.emptyButtons === 0 && info.imgsNoAlt === 0
+    const pass = !!info.h1 && !!info.desc && !!info.canonical && info.overflow <= 0 && !info.notFound && errors.length === 0 && info.emptyButtons === 0 && info.imgsNoAlt === 0 && info.brokenImgs.length === 0
     ok(`[${w}px] ${path}`, pass, pass ? '' : JSON.stringify({ ...info, links: undefined, errors }))
   }
   await ctx.close()

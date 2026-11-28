@@ -21,16 +21,58 @@ export interface Product {
   ingredientIds: string[]
   flavour: string | null
   price: null
-  packSizes: null
+  /** Net weight / pack size, only when read from the brand's own pack or site */
+  packSizes: string | null
   variants: null
   ingredientList: null
   nutrition: null
   usage: null
   featured: boolean
   visual: { pack: PackType; tone: string; accent: string; label: string }
+  /** Real product photograph supplied by the brand (background removed). Falls back to the SVG render when absent. */
+  image?: { src: string; width: number; height: number; alt: string; og?: string }
+  /** Where the facts for this product were read from */
+  source?: 'site' | 'pack'
 }
 
 export const products: Product[] = [
+  {
+    // Facts read from the printed pack (photo supplied by the brand, 28 Nov 2026).
+    slug: 'butterscotch-oats',
+    name: 'Butterscotch Oats',
+    category: 'Breakfast',
+    sourceDescription: null,
+    sourceTagline: 'Premium Breakfast',
+    highlight: ['24g Protein per 100g', 'No Refined Sugar'],
+    features: ['Sweetened with organic jaggery', 'Made with whole grain oats', 'Fibre-rich', 'Gluten-free'],
+    lede: 'Butterscotch oats for a premium breakfast. Whole grain oats sweetened with organic jaggery instead of refined sugar, with 24g of protein in every 100g. Fibre-rich and gluten-free.',
+    namedComponents: ['Whole grain oats', 'Organic jaggery'],
+    ingredientIds: ['oats'],
+    flavour: 'Butterscotch',
+    price: null, packSizes: '1 kg (2.2 lbs)', variants: null, ingredientList: null, nutrition: null, usage: null,
+    featured: true,
+    visual: { pack: 'pouch', tone: '#D9824A', accent: '#6B3A22', label: 'BUTTERSCOTCH' },
+    image: { src: '/images/products/butterscotch-oats.webp', og: '/images/products/butterscotch-oats-og.jpg', width: 660, height: 905, alt: 'Nowa Pro Butterscotch Oats 1 kg pouch: no refined sugar, organic jaggery, whole grain oats, 24g protein per 100g' },
+    source: 'pack',
+  },
+  {
+    slug: 'chocolate-oats',
+    name: 'High Protein Chocolate Oats',
+    category: 'Breakfast',
+    sourceDescription: null,
+    sourceTagline: 'High protein',
+    highlight: ['24g Protein per 100g', 'No Refined Sugar'],
+    features: ['Sweetened with jaggery', 'With nuts and seeds', 'Chocolate flavour'],
+    lede: 'Chocolate oats built around protein: 24g in every 100g, sweetened with jaggery instead of refined sugar, and finished with nuts and seeds.',
+    namedComponents: ['Oats', 'Jaggery', 'Nuts and seeds'],
+    ingredientIds: ['oats'],
+    flavour: 'Chocolate',
+    price: null, packSizes: null, variants: null, ingredientList: null, nutrition: null, usage: null,
+    featured: true,
+    visual: { pack: 'pouch', tone: '#E8CDB4', accent: '#7A4A35', label: 'CHOCOLATE' },
+    image: { src: '/images/products/chocolate-oats.webp', og: '/images/products/chocolate-oats-og.jpg', width: 535, height: 814, alt: 'Nowa Pro High Protein Chocolate Oats pouch: 24g protein per 100g, no refined sugar, sweetened with jaggery' },
+    source: 'pack',
+  },
   {
     slug: 'protein-oats',
     name: 'Protein Oats',

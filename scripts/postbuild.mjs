@@ -2,7 +2,7 @@
 import { writeFileSync, copyFileSync, existsSync } from 'node:fs'
 import { getRoutes } from './routes.mjs'
 
-const site = (process.env.VITE_SITE_URL || 'https://www.nowa-pro.com').replace(/\/$/, '')
+const site = (process.env.VITE_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) || 'https://www.nowa-pro.com').replace(/\/$/, '')
 const today = new Date().toISOString().slice(0, 10)
 const routes = getRoutes()
 

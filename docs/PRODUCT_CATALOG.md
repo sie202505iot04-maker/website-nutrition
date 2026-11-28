@@ -78,3 +78,21 @@ Minimum order ₹400 · Cash on Delivery +₹50 · orders processed in 24–48 h
 
 ## F. Needed from the brand before launch
 Per product: price (MRP/selling), pack sizes & variants, full ingredient list, nutrition facts per serving, serving size, usage directions, allergen statement, FSSAI licence no., product photography. Plus: certificates backing "certified / organic / non-GMO / lab tested", a real phone number, registered address, and full Privacy / Terms / Cookie / Returns policy text.
+
+## Added 28 Nov 2026: products read from the printed packs
+
+The brand supplied photos of two packs. Facts below are read only from what is legible on the packs; anything hidden by the hand holding the pack or not printed on the front is still "Not yet published".
+
+| Field | Butterscotch Oats | High Protein Chocolate Oats |
+|---|---|---|
+| Pack line | "Premium Breakfast" | "High Protein" |
+| Protein | 24g per 100g | 24g per 100g |
+| Sweetener | No refined sugar; organic jaggery | No refined sugar; sweetened with jaggery |
+| Other claims | Made with whole grain oats; fibre (first word hidden, "…n Fiber"); gluten-free | Nuts and seeds (first word hidden) |
+| Net weight | 1 kg (2.2 lbs) | Not visible in photo |
+| Photo | `public/images/products/butterscotch-oats.webp` | `public/images/products/chocolate-oats.webp` |
+
+Notes for the brand:
+- The Butterscotch pack prints "PROTIEN" (typo) on the 24G badge.
+- These packs say 24g protein **per 100g**; the website copy for "Protein Oats" says 25g protein (per serving). Confirm whether Protein Oats is a separate product.
+- Still needed for both: price, full ingredient list, nutrition panel, serving size, usage.
